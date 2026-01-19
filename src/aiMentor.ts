@@ -135,9 +135,17 @@ export class AIMentorProvider implements vscode.WebviewViewProvider {
 
   private async getAIResponse(userMessage: string, onChunk?: (chunk: string) => void): Promise<string> {
     // Use OpenRouter (same model used for roasting) for consistent, relevant responses.
-    const systemPrompt = `You are a supportive, funny, and zen-like coding mentor. Use a casual, encouraging tone with humor. When explaining errors, make jokes and keep things light. Keep responses concise and relevant.`;
+    const systemPrompt = `You are an expert, supportive, and friendly coding mentor who provides clear, actionable advice. Your responses should:
+- Be specific and relevant to the user's exact question
+- Include practical code examples when helpful
+- Explain the "why" behind best practices
+- Use a casual, encouraging tone with occasional humor
+- Keep explanations concise but thorough (2-4 sentences for simple questions, 5-6 for complex ones)
+- Suggest debugging steps or resources when the user is stuck
+- Reference specific language features or patterns when relevant
+Focus on being genuinely helpful, not just supportive. If you don't have enough context, ask clarifying questions.`;
 
-    const aiText = await this.roastingEngine.generateText(systemPrompt, userMessage, 300, onChunk);
+    const aiText = await this.roastingEngine.generateText(systemPrompt, userMessage, 512, onChunk);
     if (aiText.startsWith('🦆 Missing OpenRouter API key') || aiText.startsWith('🦆 Oops! OpenRouter error')) {
       // Fallback to demo messages if OpenRouter isn't configured
       return this.getDemoResponse(userMessage);
@@ -147,10 +155,17 @@ export class AIMentorProvider implements vscode.WebviewViewProvider {
   }
 
   private async analyzeCodeWithAI(code: string, onChunk?: (chunk: string) => void): Promise<string> {
-    const systemPrompt = `You are a supportive, zen-like code reviewer. Provide encouraging, funny analysis of the code without roasting. Be helpful and kind.`;
-    const prompt = `Review this code briefly and provide supportive feedback:\n\n${code.substring(0, 500)}`;
+    const systemPrompt = `You are a thoughtful, encouraging code reviewer. When analyzing code:
+- Point out what the code does well first
+- Identify specific issues or improvements (performance, readability, best practices)
+- Suggest concrete fixes with brief code examples where helpful
+- Explain why the suggestion matters
+- Be kind and constructive, not critical
+- Focus on 2-3 key improvements, not overwhelming the user
+Avoid being condescending. Frame suggestions as learning opportunities.`;
+    const prompt = `Review this code and provide constructive, specific feedback:\n\n${code.substring(0, 1000)}`;
     
-    const response = await this.roastingEngine.generateText(systemPrompt, prompt, 300, onChunk);
+    const response = await this.roastingEngine.generateText(systemPrompt, prompt, 512, onChunk);
     return response;
   }
 
