@@ -1,4 +1,5 @@
 {
+  "publisher": "vibecheck-dev",
   "name": "vibe-check",
   "displayName": "Vibe Check",
   "description": "Monitor developer frustration in real-time with AI-powered wellness support",
@@ -22,6 +23,10 @@
       {
         "command": "vibe-check.resetStress",
         "title": "Reset Stress Meter"
+      },
+      {
+        "command": "vibe-check.openLoFi",
+        "title": "Open Lo-Fi Player"
       }
     ],
     "views": {
@@ -41,6 +46,47 @@
           "icon": "$(smiley)"
         }
       ]
+    },
+    "configuration": {
+      "title": "Vibe Check",
+      "properties": {
+        "vibe-check.openrouterApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "OpenRouter API key for Roasting Mode (get free key at openrouter.ai)"
+        },
+        "vibe-check.openrouterModel": {
+          "type": "string",
+          "default": "qwen/qwen3-coder:free",
+          "description": "OpenRouter model ID to use for roasting (e.g., qwen/qwen3-coder:free)"
+        },
+        "vibeCheck.autoPlayLoFi": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically start Lo-Fi music when Vibe Check is activated"
+        },
+        "vibeCheck.backspaceThreshold": {
+          "type": "number",
+          "default": 10,
+          "minimum": 5,
+          "maximum": 20,
+          "description": "Number of backspaces to trigger stress increase (5-20)"
+        },
+        "vibeCheck.timeWindow": {
+          "type": "number",
+          "default": 15,
+          "minimum": 5,
+          "maximum": 30,
+          "description": "Time window in seconds to track backspaces (5-30)"
+        },
+        "vibeCheck.errorSensitivity": {
+          "type": "number",
+          "default": 5,
+          "minimum": 1,
+          "maximum": 10,
+          "description": "How much syntax errors affect stress level (1-10)"
+        }
+      }
     }
   },
   "scripts": {

@@ -3,11 +3,13 @@ import { FrustrationTracker } from './frustrationTracker';
 import { VibeBreakManager } from './vibeBreakManager';
 import { AIMentorProvider } from './aiMentor';
 import { StatusBarManager } from './statusBar';
+import { LoFiController } from './lofiController';
 
 let frustrationTracker: FrustrationTracker;
 let vibeBreakManager: VibeBreakManager;
 let statusBarManager: StatusBarManager;
 let aiMentorProvider: AIMentorProvider;
+let lofiController: LoFiController;
 
 export function activate(context: vscode.ExtensionContext) {
 	console.log('Vibe Check activated! 🧘‍♀️');
@@ -17,6 +19,7 @@ export function activate(context: vscode.ExtensionContext) {
 	vibeBreakManager = new VibeBreakManager(context.extensionUri);
 	statusBarManager = new StatusBarManager();
 	aiMentorProvider = new AIMentorProvider(context.extensionUri);
+	lofiController = new LoFiController();
 
 	// Register sidebar provider
 	context.subscriptions.push(
@@ -25,6 +28,28 @@ export function activate(context: vscode.ExtensionContext) {
 			aiMentorProvider
 		)
 	);
+
+	// Auto-play Lo-Fi if enabled in settings
+	const config = vscode.workspace.getConfiguration('vibeCheck');
+	const autoPlayLoFi = config.get<boolean>('autoPlayLoFi', false);
+	if (autoPlayLoFi) {
+		// Delay slightly to ensure UI is ready
+		setTimeout(() => {
+			lofiController.openLoFiPlayer();
+			vscode.window.showInformationMessage('🎵 Lo-Fi music starting...');
+		}, 1000);
+	}
+
+	// Listen to config changes for auto-play toggle
+	vscode.workspace.onDidChangeConfiguration((e) => {
+		if (e.affectsConfiguration('vibeCheck.autoPlayLoFi')) {
+			const newAutoPlayValue = vscode.workspace.getConfiguration('vibeCheck').get<boolean>('autoPlayLoFi', false);
+			if (newAutoPlayValue) {
+				lofiController.openLoFiPlayer();
+				vscode.window.showInformationMessage('🎵 Lo-Fi music starting...');
+			}
+		}
+	});
 
 	// Listen to stress level changes
 	frustrationTracker.onStressChange((stressLevel) => {
@@ -64,7 +89,14 @@ export function activate(context: vscode.ExtensionContext) {
 		}
 	);
 
-	context.subscriptions.push(openVibeBreakCmd, resetStressCmd);
+	const openLoFiCmd = vscode.commands.registerCommand(
+		'vibe-check.openLoFi',
+		() => {
+			lofiController.openLoFiPlayer();
+		}
+	);
+
+	context.subscriptions.push(openVibeBreakCmd, resetStressCmd, openLoFiCmd);
 
 	// Auto-decrease stress over time (natural relaxation)
 	const stressDecayInterval = setInterval(() => {

@@ -1,4 +1,5 @@
 import * as vscode from 'vscode';
+import { RoastingEngine, RoastPersona } from './roastingEngine';
 
 export interface ChatMessage {
   role: 'user' | 'assistant';
@@ -11,9 +12,13 @@ export class AIMentorProvider implements vscode.WebviewViewProvider {
   private view?: vscode.WebviewView;
   private chatHistory: ChatMessage[] = [];
   private apiKey: string = '';
+  private roastingEngine: RoastingEngine;
+  private currentMode: 'advice' | 'roast' = 'advice';
+  private currentPersona: RoastPersona = 'genz';
 
   constructor(private extensionUri: vscode.Uri) {
     this.loadApiKey();
+    this.roastingEngine = new RoastingEngine();
   }
 
   private loadApiKey() {
@@ -53,8 +58,10 @@ export class AIMentorProvider implements vscode.WebviewViewProvider {
         timestamp: new Date(),
       });
 
-      // Get AI response
-      const response = await this.getAIResponse(userMessage);
+      // Get AI response based on current mode
+      const response = this.currentMode === 'roast' 
+        ? await this.getRoastResponse(userMessage)
+        : await this.getAIResponse(userMessage);
       
       this.chatHistory.push({
         role: 'assistant',
@@ -75,23 +82,47 @@ export class AIMentorProvider implements vscode.WebviewViewProvider {
       const editor = vscode.window.activeTextEditor;
       if (editor) {
         const code = editor.document.getText();
-        const response = await this.analyzeCodeWithAI(code);
+        const response = this.currentMode === 'roast'
+          ? await this.roastingEngine.roastCode(code, this.currentPersona)
+          : await this.analyzeCodeWithAI(code);
+        
+        const content = typeof response === 'string' ? response : `${response.roast}\n\n${response.vibeFix || ''}`;
         
         webview.postMessage({
           command: 'addMessage',
           message: {
             role: 'assistant',
-            content: response,
+            content: content,
           },
         });
 
         this.chatHistory.push({
           role: 'assistant',
-          content: response,
+          content: content,
           timestamp: new Date(),
         });
       }
     }
+
+    if (message.command === 'setMode') {
+      this.currentMode = message.mode;
+      webview.postMessage({
+        command: 'modeChanged',
+        mode: this.currentMode,
+      });
+    }
+
+    if (message.command === 'setPersona') {
+      this.currentPersona = message.persona;
+    }
+  }
+
+  private async getRoastResponse(code: string): Promise<string> {
+    const result = await this.roastingEngine.roastCode(code, this.currentPersona);
+    if (result.vibeFix) {
+      return `${result.roast}\n\n**Vibe-Fix:**\n\`\`\`\n${result.vibeFix}\n\`\`\``;
+    }
+    return result.roast;
   }
 
   private async getAIResponse(userMessage: string): Promise<string> {
@@ -238,6 +269,82 @@ export class AIMentorProvider implements vscode.WebviewViewProvider {
       overflow: hidden;
     }
 
+    .header {
+      padding: 12px;
+      border-bottom: 1px solid rgba(168, 43, 226, 0.2);
+      font-weight: 600;
+      color: #22b14c;
+      text-align: center;
+      font-size: 0.95em;
+    }
+
+    .mode-selector {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      background: rgba(0, 0, 0, 0.2);
+      border-bottom: 1px solid rgba(168, 43, 226, 0.2);
+    }
+
+    .mode-btn {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid rgba(168, 43, 226, 0.4);
+      background: rgba(45, 0, 77, 0.4);
+      color: rgba(224, 224, 224, 0.6);
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85em;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .mode-btn.active {
+      background: rgba(34, 177, 76, 0.3);
+      border-color: #22b14c;
+      color: #22b14c;
+      box-shadow: 0 0 8px rgba(34, 177, 76, 0.2);
+    }
+
+    .mode-btn:hover:not(.active) {
+      background: rgba(45, 0, 77, 0.6);
+      border-color: rgba(168, 43, 226, 0.6);
+    }
+
+    .persona-selector {
+      display: none;
+      padding: 10px 12px;
+      background: rgba(0, 0, 0, 0.2);
+      border-bottom: 1px solid rgba(168, 43, 226, 0.2);
+    }
+
+    .persona-selector.visible {
+      display: block;
+    }
+
+    .persona-selector label {
+      font-size: 0.8em;
+      color: rgba(224, 224, 224, 0.7);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    select {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid rgba(168, 43, 226, 0.4);
+      background: rgba(45, 0, 77, 0.6);
+      color: #e0e0e0;
+      border-radius: 6px;
+      font-size: 0.85em;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: #22b14c;
+      box-shadow: 0 0 6px rgba(34, 177, 76, 0.2);
+    }
+
     .chat-container {
       flex: 1;
       overflow-y: auto;
@@ -253,6 +360,9 @@ export class AIMentorProvider implements vscode.WebviewViewProvider {
       animation: slideIn 0.3s ease-out;
       word-wrap: break-word;
       max-width: 95%;
+      white-space: pre-wrap;
+      font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+      font-size: 0.9em;
     }
 
     @keyframes slideIn {
@@ -270,6 +380,7 @@ export class AIMentorProvider implements vscode.WebviewViewProvider {
       align-self: flex-end;
       background: rgba(168, 43, 226, 0.3);
       border-left: 3px solid #a82be2;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto;
     }
 
     .message.assistant {
@@ -316,6 +427,7 @@ export class AIMentorProvider implements vscode.WebviewViewProvider {
       font-weight: 600;
       font-size: 0.85em;
       transition: all 0.2s;
+      white-space: nowrap;
     }
 
     button:hover {
@@ -326,19 +438,25 @@ export class AIMentorProvider implements vscode.WebviewViewProvider {
     button:active {
       transform: scale(0.95);
     }
-
-    .header {
-      padding: 12px;
-      border-bottom: 1px solid rgba(168, 43, 226, 0.2);
-      font-weight: 600;
-      color: #22b14c;
-      text-align: center;
-      font-size: 0.95em;
-    }
   </style>
 </head>
 <body>
   <div class="header">💬 Vibe Mentor</div>
+  
+  <div class="mode-selector">
+    <button class="mode-btn active" data-mode="advice">💬 Advice</button>
+    <button class="mode-btn" data-mode="roast">🦆 Roast</button>
+  </div>
+
+  <div class="persona-selector" id="personaSelector">
+    <label for="personaSelect">Duck Persona:</label>
+    <select id="personaSelect">
+      <option value="genz">Gen-Z Duck 🤪 (Chill vibes)</option>
+      <option value="aggressive">Aggressive Motivator 💪 (No mercy)</option>
+      <option value="brainrot">Brain Rot Specialist 🧠‍💫 (Chaotic)</option>
+    </select>
+  </div>
+
   <div class="chat-container" id="chatContainer"></div>
   <div class="input-area">
     <input type="text" id="messageInput" placeholder="Share your coding vibes..." />
@@ -352,6 +470,43 @@ export class AIMentorProvider implements vscode.WebviewViewProvider {
     const messageInput = document.getElementById('messageInput');
     const sendBtn = document.getElementById('sendBtn');
     const analyzeBtn = document.getElementById('analyzeBtn');
+    const modeBtns = document.querySelectorAll('.mode-btn');
+    const personaSelector = document.getElementById('personaSelector');
+    const personaSelect = document.getElementById('personaSelect');
+
+    let currentMode = 'advice';
+    let currentPersona = 'genz';
+
+    // Mode switching
+    modeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        modeBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentMode = btn.dataset.mode;
+        
+        if (currentMode === 'roast') {
+          personaSelector.classList.add('visible');
+          addMessage('🦆 Duck mode activated! Choose your roasting persona and paste some code to get started!', 'assistant');
+        } else {
+          personaSelector.classList.remove('visible');
+          addMessage('💬 Back to advice mode! What coding challenges are you facing?', 'assistant');
+        }
+        
+        vscode.postMessage({
+          command: 'setMode',
+          mode: currentMode,
+        });
+      });
+    });
+
+    // Persona selection
+    personaSelect.addEventListener('change', () => {
+      currentPersona = personaSelect.value;
+      vscode.postMessage({
+        command: 'setPersona',
+        persona: currentPersona,
+      });
+    });
 
     sendBtn.addEventListener('click', () => {
       const text = messageInput.value.trim();
@@ -380,7 +535,7 @@ export class AIMentorProvider implements vscode.WebviewViewProvider {
     function addMessage(text, role) {
       const msgDiv = document.createElement('div');
       msgDiv.className = \`message \${role}\`;
-      msgDiv.textContent = text;
+      msgDiv.innerHTML = text.replace(/\`\`\`(\\w+)?\\n([\\s\\S]*?)\`\`\`/g, '<pre>\\$2</pre>');
       chatContainer.appendChild(msgDiv);
       chatContainer.scrollTop = chatContainer.scrollHeight;
     }
@@ -393,7 +548,7 @@ export class AIMentorProvider implements vscode.WebviewViewProvider {
     });
 
     // Initial greeting
-    addMessage('Hey there! Ready to code with some vibes? 🧘‍♀️ Feel free to chat or hit "Analyze" to get feedback on your code!', 'assistant');
+    addMessage('Hey there! 💜 Ready to code with some vibes? Choose between Advice mode for mentoring or Roast mode for roasting your code!', 'assistant');
   </script>
 </body>
 </html>`;
