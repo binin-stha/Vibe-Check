@@ -49,7 +49,11 @@ export class RoastingEngine {
     return prompts[persona];
   }
 
-  public async roastCode(code: string, persona: RoastPersona): Promise<RoastResponse> {
+  public async roastCode(
+    code: string,
+    persona: RoastPersona,
+    onChunk?: (chunk: string) => void
+  ): Promise<RoastResponse> {
     if (!this.openrouterApiKey) {
       return {
         roast: "🦆 Yo, I'd love to roast your code, but I'm missing my OpenRouter API key! Set OPENROUTER_API_KEY environment variable and I'm ready to go hard! 💪",
@@ -57,32 +61,9 @@ export class RoastingEngine {
       };
     }
 
+    const systemPrompt = this.getSystemPrompt(persona);
     try {
-      const systemPrompt = this.getSystemPrompt(persona);
-
-      const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${this.openrouterApiKey}`,
-        },
-        body: JSON.stringify({
-          model: this.openrouterModel,
-          messages: [
-            { role: 'system', content: systemPrompt },
-            { role: 'user', content: `Roast this code and provide a Vibe-Fix:\n\n${code}` },
-          ],
-          max_tokens: 1000,
-        }),
-      });
-
-      if (!response.ok) {
-        const error = await response.json() as any;
-        throw new Error(error.error?.message || 'OpenRouter API error');
-      }
-
-      const data = (await response.json()) as any;
-      const aiText = data.choices?.[0]?.message?.content || 'API returned empty response';
+      const aiText = await this.generateText(systemPrompt, `Roast this code and provide a Vibe-Fix:\n\n${code}`, 1000, onChunk);
 
       // Parse response to extract roast and vibe-fix
       const vibefixRegex = /```(\w+)?\n([\s\S]*?)```/;
@@ -92,7 +73,6 @@ export class RoastingEngine {
       let vibeFix: string | undefined;
 
       if (match) {
-        // Remove the code block from roast
         roast = aiText.replace(vibefixRegex, '').trim();
         vibeFix = match[2].trim();
       }
@@ -126,5 +106,108 @@ export class RoastingEngine {
       },
     };
     return personas[persona];
+  }
+
+  // Generic chat/generation method using the same OpenRouter API
+  public async generateText(
+    systemPrompt: string,
+    userContent: string,
+    max_tokens = 512,
+    onChunk?: (chunk: string) => void
+  ): Promise<string> {
+    if (!this.openrouterApiKey) {
+      return "🦆 Missing OpenRouter API key. Set OPENROUTER_API_KEY or configure in settings.";
+    }
+
+    try {
+      const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${this.openrouterApiKey}`,
+        },
+        body: JSON.stringify({
+          model: this.openrouterModel,
+          messages: [
+            { role: 'system', content: systemPrompt },
+            { role: 'user', content: userContent },
+          ],
+          max_tokens,
+          stream: true,
+        }),
+      });
+
+      if (!response.ok) {
+        const err = await response.json() as any;
+        throw new Error(err.error?.message || `OpenRouter API error: ${response.status}`);
+      }
+
+      const reader = response.body?.getReader();
+      const decoder = new TextDecoder();
+      let done = false;
+      let buffer = '';
+      let full = '';
+
+      if (reader) {
+        while (!done) {
+          const { value, done: d } = await reader.read();
+          done = !!d;
+          if (value) {
+            const text = decoder.decode(value, { stream: !done });
+            buffer += text;
+
+            // Parse SSE format: lines starting with "data: " contain JSON
+            const lines = buffer.split('\n');
+            
+            // Keep the last incomplete line in the buffer
+            buffer = lines[lines.length - 1];
+
+            // Process all complete lines
+            for (let i = 0; i < lines.length - 1; i++) {
+              const line = lines[i].trim();
+
+              // Skip empty lines and SSE comments (lines starting with ':')
+              if (!line || line.startsWith(':')) {
+                continue;
+              }
+
+              // Check if this is a data line
+              if (line.startsWith('data: ')) {
+                const dataStr = line.slice(6); // Remove "data: " prefix
+
+                // Check for stream end marker
+                if (dataStr === '[DONE]') {
+                  continue;
+                }
+
+                try {
+                  const json = JSON.parse(dataStr) as any;
+                  const contentDelta = json.choices?.[0]?.delta?.content;
+                  
+                  if (contentDelta) {
+                    full += contentDelta;
+                    if (onChunk) {
+                      onChunk(contentDelta);
+                    }
+                  }
+                } catch (e) {
+                  // Invalid JSON, skip this line
+                }
+              }
+            }
+          }
+        }
+
+        return full || 'API returned empty response';
+      }
+
+      // Fallback to non-streaming response
+      const data = (await response.json()) as any;
+      const aiText = data.choices?.[0]?.message?.content || 'API returned empty response';
+      return aiText;
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : String(error);
+      return `🦆 Oops! OpenRouter error: ${errorMessage}`;
+    }
   }
 }

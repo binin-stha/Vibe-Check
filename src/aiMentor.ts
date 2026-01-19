@@ -13,7 +13,6 @@ export class AIMentorProvider implements vscode.WebviewViewProvider {
   private chatHistory: ChatMessage[] = [];
   private apiKey: string = '';
   private roastingEngine: RoastingEngine;
-  private currentMode: 'advice' | 'roast' = 'advice';
   private currentPersona: RoastPersona = 'genz';
 
   constructor(private extensionUri: vscode.Uri) {
@@ -52,16 +51,24 @@ export class AIMentorProvider implements vscode.WebviewViewProvider {
   ) {
     if (message.command === 'sendMessage') {
       const userMessage = message.text;
+      const mode = message.mode;
+      
       this.chatHistory.push({
         role: 'user',
         content: userMessage,
         timestamp: new Date(),
       });
 
-      // Get AI response based on current mode
-      const response = this.currentMode === 'roast' 
+      // Inform webview to show progress bar
+      webview.postMessage({ command: 'startProgress', mode });
+
+      // Get AI response based on mode
+      const response = mode === 'roast'
         ? await this.getRoastResponse(userMessage)
         : await this.getAIResponse(userMessage);
+
+      // Stop progress animation
+      webview.postMessage({ command: 'stopProgress', mode });
       
       this.chatHistory.push({
         role: 'assistant',
@@ -75,16 +82,24 @@ export class AIMentorProvider implements vscode.WebviewViewProvider {
           role: 'assistant',
           content: response,
         },
+        mode,
       });
     }
 
     if (message.command === 'analyzeCode') {
       const editor = vscode.window.activeTextEditor;
+      const mode = message.mode;
+      
       if (editor) {
         const code = editor.document.getText();
-        const response = this.currentMode === 'roast'
-          ? await this.roastingEngine.roastCode(code, this.currentPersona)
-          : await this.analyzeCodeWithAI(code);
+        webview.postMessage({ command: 'startProgress', mode });
+        
+        const onChunk = (chunk: string) => webview.postMessage({ command: 'progressChunk', chunk, mode });
+        const response = mode === 'roast'
+          ? await this.roastingEngine.roastCode(code, this.currentPersona, onChunk)
+          : await this.analyzeCodeWithAI(code, onChunk);
+        
+        webview.postMessage({ command: 'stopProgress', mode });
         
         const content = typeof response === 'string' ? response : `${response.roast}\n\n${response.vibeFix || ''}`;
         
@@ -94,6 +109,7 @@ export class AIMentorProvider implements vscode.WebviewViewProvider {
             role: 'assistant',
             content: content,
           },
+          mode,
         });
 
         this.chatHistory.push({
@@ -104,95 +120,38 @@ export class AIMentorProvider implements vscode.WebviewViewProvider {
       }
     }
 
-    if (message.command === 'setMode') {
-      this.currentMode = message.mode;
-      webview.postMessage({
-        command: 'modeChanged',
-        mode: this.currentMode,
-      });
-    }
-
     if (message.command === 'setPersona') {
       this.currentPersona = message.persona;
     }
   }
 
-  private async getRoastResponse(code: string): Promise<string> {
-    const result = await this.roastingEngine.roastCode(code, this.currentPersona);
+  private async getRoastResponse(code: string, onChunk?: (chunk: string) => void): Promise<string> {
+    const result = await this.roastingEngine.roastCode(code, this.currentPersona, onChunk);
     if (result.vibeFix) {
       return `${result.roast}\n\n**Vibe-Fix:**\n\`\`\`\n${result.vibeFix}\n\`\`\``;
     }
     return result.roast;
   }
 
-  private async getAIResponse(userMessage: string): Promise<string> {
-    try {
-      // If no API key, provide a friendly demo response
-      if (!this.apiKey) {
-        return this.getDemoResponse(userMessage);
-      }
+  private async getAIResponse(userMessage: string, onChunk?: (chunk: string) => void): Promise<string> {
+    // Use OpenRouter (same model used for roasting) for consistent, relevant responses.
+    const systemPrompt = `You are a supportive, funny, and zen-like coding mentor. Use a casual, encouraging tone with humor. When explaining errors, make jokes and keep things light. Keep responses concise and relevant.`;
 
-      // Call Gemini API
-      const response = await this.callGeminiAPI(userMessage);
-      return response;
-    } catch (error) {
-      console.error('Error getting AI response:', error);
-      return "Oops! My vibe sensors are acting up. Try again in a moment! 🧘‍♀️";
+    const aiText = await this.roastingEngine.generateText(systemPrompt, userMessage, 300, onChunk);
+    if (aiText.startsWith('🦆 Missing OpenRouter API key') || aiText.startsWith('🦆 Oops! OpenRouter error')) {
+      // Fallback to demo messages if OpenRouter isn't configured
+      return this.getDemoResponse(userMessage);
     }
+
+    return aiText;
   }
 
-  private async callGeminiAPI(prompt: string): Promise<string> {
-    try {
-      const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${this.apiKey}`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            contents: [
-              {
-                parts: [
-                  {
-                    text: `You are a supportive, funny, and zen-like coding mentor. Use a casual, encouraging tone with humor. When explaining errors, make jokes and keep things light. Keep responses concise (1-2 sentences). User message: ${prompt}`,
-                  },
-                ],
-              },
-            ],
-          }),
-        }
-      );
-
-      if (!response.ok) {
-        throw new Error(`API error: ${response.status}`);
-      }
-
-      const data = await response.json() as any;
-      const text =
-        data.candidates?.[0]?.content?.parts?.[0]?.text ||
-        'Your vibe is appreciated, but my neurons need a moment! 🧠';
-
-      return text;
-    } catch (error) {
-      console.error('Gemini API error:', error);
-      return this.getDemoResponse(prompt);
-    }
-  }
-
-  private async analyzeCodeWithAI(code: string): Promise<string> {
-    if (!this.apiKey) {
-      return this.getDemoCodeAnalysis();
-    }
-
-    try {
-      const response = await this.callGeminiAPI(
-        `Analyze this code for issues in a funny, supportive way. If there are errors, explain them with humor and a no-pressure attitude: \n\n${code.substring(0, 500)}`
-      );
-      return response;
-    } catch (error) {
-      return this.getDemoCodeAnalysis();
-    }
+  private async analyzeCodeWithAI(code: string, onChunk?: (chunk: string) => void): Promise<string> {
+    const systemPrompt = `You are a supportive, zen-like code reviewer. Provide encouraging, funny analysis of the code without roasting. Be helpful and kind.`;
+    const prompt = `Review this code briefly and provide supportive feedback:\n\n${code.substring(0, 500)}`;
+    
+    const response = await this.roastingEngine.generateText(systemPrompt, prompt, 300, onChunk);
+    return response;
   }
 
   private getDemoResponse(message: string): string {
@@ -205,16 +164,6 @@ export class AIMentorProvider implements vscode.WebviewViewProvider {
       "Did your function just ghost you? Don't worry, it happens to the best of us! 👻",
     ];
     return responses[Math.floor(Math.random() * responses.length)];
-  }
-
-  private getDemoCodeAnalysis(): string {
-    const analyses = [
-      "This function is just having a mid-life crisis, no biggie! It'll pass. 😄",
-      "I see some syntax confusion here, but honestly? We've all been there. You're on fire! 🔥",
-      "Your code structure is like a beautiful puzzle—still assembling it! 🧩",
-      "Errors found! But hey, finding bugs is actually a superpower. Keep crushing it! 💪",
-    ];
-    return analyses[Math.floor(Math.random() * analyses.length)];
   }
 
   public updateWithFrustrationData(stressLevel: number) {
@@ -345,6 +294,23 @@ export class AIMentorProvider implements vscode.WebviewViewProvider {
       box-shadow: 0 0 6px rgba(34, 177, 76, 0.2);
     }
 
+    .progress-wrapper {
+      height: 6px;
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border-radius: 4px;
+      margin: 10px 12px 0 12px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #a82be2, #22b14c);
+      transition: width 200ms linear;
+    }
+
     .chat-container {
       flex: 1;
       overflow-y: auto;
@@ -457,6 +423,7 @@ export class AIMentorProvider implements vscode.WebviewViewProvider {
     </select>
   </div>
 
+  <div class="progress-wrapper" id="progressWrapper"><div class="progress-bar" id="progressBar"></div></div>
   <div class="chat-container" id="chatContainer"></div>
   <div class="input-area">
     <input type="text" id="messageInput" placeholder="Share your coding vibes..." />
@@ -476,6 +443,72 @@ export class AIMentorProvider implements vscode.WebviewViewProvider {
 
     let currentMode = 'advice';
     let currentPersona = 'genz';
+    let progressInterval = null;
+    let progressWidth = 0;
+    let typingDiv = null;
+    let typingBuffer = '';
+
+    // Separate chat histories for each mode
+    let adviceMessages = [];
+    let roastMessages = [];
+
+    function refreshChatDisplay() {
+      chatContainer.innerHTML = '';
+      const messages = currentMode === 'advice' ? adviceMessages : roastMessages;
+      messages.forEach(msg => {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = \`message \${msg.role}\`;
+        const codeBlockRegex = /\`\`\`(\\w+)?\\n([\\s\\S]*?)\`\`\`/g;
+        msgDiv.innerHTML = msg.content.replace(codeBlockRegex, '<pre>$2</pre>');
+        chatContainer.appendChild(msgDiv);
+      });
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    function startProgress(mode) {
+      const wrapper = document.getElementById('progressWrapper');
+      const bar = document.getElementById('progressBar');
+      if (!wrapper || !bar) return;
+      wrapper.style.display = 'block';
+      progressWidth = 4;
+      bar.style.width = progressWidth + '%';
+      if (progressInterval) clearInterval(progressInterval);
+      progressInterval = setInterval(() => {
+        const delta = progressWidth < 60 ? (Math.random() * 6) + 2 : (Math.random() * 2) + 0.2;
+        progressWidth = Math.min(98, progressWidth + delta);
+        bar.style.width = progressWidth + '%';
+      }, 300);
+
+      typingBuffer = '';
+      typingDiv = document.createElement('div');
+      typingDiv.className = 'message assistant typing';
+      typingDiv.innerText = '';
+      chatContainer.appendChild(typingDiv);
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    function stopProgress() {
+      const wrapper = document.getElementById('progressWrapper');
+      const bar = document.getElementById('progressBar');
+      if (!wrapper || !bar) return;
+      if (progressInterval) {
+        clearInterval(progressInterval);
+        progressInterval = null;
+      }
+      bar.style.width = '100%';
+      setTimeout(() => {
+        wrapper.style.display = 'none';
+        bar.style.width = '0%';
+      }, 500);
+
+      if (typingDiv) {
+        const codeBlockRegex = /\`\`\`(\\w+)?\\n([\\s\\S]*?)\`\`\`/g;
+        typingDiv.innerHTML = typingBuffer.replace(codeBlockRegex, '<pre>$2</pre>');
+        typingDiv = null;
+        typingBuffer = '';
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+      }
+    }
 
     // Mode switching
     modeBtns.forEach(btn => {
@@ -486,11 +519,11 @@ export class AIMentorProvider implements vscode.WebviewViewProvider {
         
         if (currentMode === 'roast') {
           personaSelector.classList.add('visible');
-          addMessage('🦆 Duck mode activated! Choose your roasting persona and paste some code to get started!', 'assistant');
         } else {
           personaSelector.classList.remove('visible');
-          addMessage('💬 Back to advice mode! What coding challenges are you facing?', 'assistant');
         }
+
+        refreshChatDisplay();
         
         vscode.postMessage({
           command: 'setMode',
@@ -515,6 +548,7 @@ export class AIMentorProvider implements vscode.WebviewViewProvider {
         vscode.postMessage({
           command: 'sendMessage',
           text: text,
+          mode: currentMode,
         });
         messageInput.value = '';
       }
@@ -523,6 +557,7 @@ export class AIMentorProvider implements vscode.WebviewViewProvider {
     analyzeBtn.addEventListener('click', () => {
       vscode.postMessage({
         command: 'analyzeCode',
+        mode: currentMode,
       });
     });
 
@@ -533,9 +568,18 @@ export class AIMentorProvider implements vscode.WebviewViewProvider {
     });
 
     function addMessage(text, role) {
+      const msgObj = { role, content: text };
+      
+      if (currentMode === 'advice') {
+        adviceMessages.push(msgObj);
+      } else {
+        roastMessages.push(msgObj);
+      }
+
       const msgDiv = document.createElement('div');
       msgDiv.className = \`message \${role}\`;
-      msgDiv.innerHTML = text.replace(/\`\`\`(\\w+)?\\n([\\s\\S]*?)\`\`\`/g, '<pre>\\$2</pre>');
+      const codeBlockRegex = /\`\`\`(\\w+)?\\n([\\s\\S]*?)\`\`\`/g;
+      msgDiv.innerHTML = text.replace(codeBlockRegex, '<pre>$2</pre>');
       chatContainer.appendChild(msgDiv);
       chatContainer.scrollTop = chatContainer.scrollHeight;
     }
@@ -544,11 +588,24 @@ export class AIMentorProvider implements vscode.WebviewViewProvider {
       const message = event.data;
       if (message.command === 'addMessage') {
         addMessage(message.message.content, message.message.role);
+      } else if (message.command === 'startProgress') {
+        startProgress(message.mode);
+      } else if (message.command === 'stopProgress') {
+        stopProgress();
+      } else if (message.command === 'progressChunk') {
+        if (typingDiv) {
+          const escaped = message.chunk.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          typingBuffer += escaped;
+          typingDiv.innerText = typingBuffer;
+          chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
       }
     });
 
     // Initial greeting
-    addMessage('Hey there! 💜 Ready to code with some vibes? Choose between Advice mode for mentoring or Roast mode for roasting your code!', 'assistant');
+    adviceMessages.push({ role: 'assistant', content: '💬 Welcome to Advice mode! Ask for coding help.' });
+    roastMessages.push({ role: 'assistant', content: '🦆 Welcome to Roast mode! Pick a persona and paste code.' });
+    refreshChatDisplay();
   </script>
 </body>
 </html>`;
