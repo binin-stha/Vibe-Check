@@ -1,0 +1,817 @@
+{
+  "services": [
+    {
+      "id": "passport-new",
+      "nameEn": "New Passport",
+      "nameNp": "नयाँ राहदानी",
+      "category": "travel",
+      "descriptionEn": "Apply for a new Machine Readable Passport (MRP) for Nepali citizens.",
+      "descriptionNp": "नेपाली नागरिकहरूको लागि नयाँ मेसिन रिडेबल पासपोर्ट (MRP) को लागि आवेदन।",
+      "requiredDocuments": {
+        "en": [
+          "Nepali Citizenship Certificate (original + photocopy)",
+          "Recent passport-size photographs (2 copies, white background)",
+          "Completed passport application form",
+          "Birth certificate or National ID (if available)",
+          "Marriage certificate (for married women who changed their name)"
+        ],
+        "np": [
+          "नेपाली नागरिकताको प्रमाणपत्र (सक्कल + फोटोकपी)",
+          "हालसालै खिचेको पासपोर्ट साइजको फोटो (२ प्रति, सेतो पृष्ठभूमि)",
+          "भरिएको राहदानी आवेदन फाराम",
+          "जन्म प्रमाणपत्र वा राष्ट्रिय परिचयपत्र (उपलब्ध भएमा)",
+          "विवाह प्रमाणपत्र (नाम परिवर्तन गरेका विवाहित महिलाहरूको लागि)"
+        ]
+      },
+      "eligibility": {
+        "en": "Any Nepali citizen with a valid citizenship certificate.",
+        "np": "वैध नागरिकता प्रमाणपत्र भएका कुनै पनि नेपाली नागरिक।"
+      },
+      "office": {
+        "nameEn": "Department of Passports",
+        "nameNp": "राहदानी विभाग",
+        "locationEn": "Tripureshwor, Kathmandu",
+        "locationNp": "त्रिपुरेश्वर, काठमाडौं",
+        "phone": "01-4261177",
+        "website": "https://nepalpassport.gov.np"
+      },
+      "fees": {
+        "en": "NPR 5,000 for regular processing (10 working days). NPR 10,000 for express processing (3 working days).",
+        "np": "सामान्य प्रक्रिया (१० कार्य दिन) को लागि रु. ५,०००। द्रुत प्रक्रिया (३ कार्य दिन) को लागि रु. १०,०००।"
+      },
+      "processingTime": {
+        "en": "Regular: 10 working days. Express: 3 working days.",
+        "np": "सामान्य: १० कार्य दिन। द्रुत: ३ कार्य दिन।"
+      },
+      "steps": {
+        "en": [
+          "Fill out the online application form at nepalpassport.gov.np",
+          "Pay the fee at a designated bank or online",
+          "Visit the Department of Passports with all required documents",
+          "Submit biometric data (fingerprints and photo)",
+          "Collect your passport on the scheduled date"
+        ],
+        "np": [
+          "nepalpassport.gov.np मा अनलाइन आवेदन फाराम भर्नुहोस्",
+          "तोकिएको बैंक वा अनलाइनमा शुल्क तिर्नुहोस्",
+          "सबै आवश्यक कागजातहरू लिएर राहदानी विभागमा जानुहोस्",
+          "बायोमेट्रिक डाटा (औंला छाप र फोटो) बुझाउनुहोस्",
+          "तोकिएको मितिमा राहदानी संकलन गर्नुहोस्"
+        ]
+      },
+      "tips": {
+        "en": [
+          "Apply online first to save time at the office",
+          "Arrive early — the office gets very crowded after 10 AM",
+          "Bring extra photocopies of all documents",
+          "Check if your citizenship certificate is in good condition"
+        ],
+        "np": [
+          "कार्यालयमा समय बचाउन पहिले अनलाइन आवेदन दिनुहोस्",
+          "बिहान छिटो पुग्नुहोस् — कार्यालय १० बजे पछि धेरै भीड हुन्छ",
+          "सबै कागजातहरूको अतिरिक्त फोटोकपी ल्याउनुहोस्",
+          "तपाईंको नागरिकता प्रमाणपत्र राम्रो अवस्थामा छ कि छैन जाँच गर्नुहोस्"
+        ]
+      }
+    },
+    {
+      "id": "passport-renewal",
+      "nameEn": "Passport Renewal",
+      "nameNp": "राहदानी नवीकरण",
+      "category": "travel",
+      "descriptionEn": "Renew an expired or about-to-expire Nepali passport.",
+      "descriptionNp": "म्याद सकिएको वा सकिन लागेको नेपाली राहदानी नवीकरण।",
+      "requiredDocuments": {
+        "en": [
+          "Old/expired passport (original)",
+          "Nepali Citizenship Certificate (original + photocopy)",
+          "Recent passport-size photographs (2 copies, white background)",
+          "Completed renewal application form"
+        ],
+        "np": [
+          "पुरानो/म्याद सकिएको राहदानी (सक्कल)",
+          "नेपाली नागरिकताको प्रमाणपत्र (सक्कल + फोटोकपी)",
+          "हालसालै खिचेको पासपोर्ट साइजको फोटो (२ प्रति, सेतो पृष्ठभूमि)",
+          "भरिएको नवीकरण आवेदन फाराम"
+        ]
+      },
+      "eligibility": {
+        "en": "Nepali citizens with an expired or soon-to-expire passport (within 6 months).",
+        "np": "म्याद सकिएको वा ६ महिना भित्र सकिने राहदानी भएका नेपाली नागरिकहरू।"
+      },
+      "office": {
+        "nameEn": "Department of Passports",
+        "nameNp": "राहदानी विभाग",
+        "locationEn": "Tripureshwor, Kathmandu",
+        "locationNp": "त्रिपुरेश्वर, काठमाडौं",
+        "phone": "01-4261177",
+        "website": "https://nepalpassport.gov.np"
+      },
+      "fees": {
+        "en": "NPR 5,000 for regular processing. NPR 10,000 for express processing.",
+        "np": "सामान्य प्रक्रियाको लागि रु. ५,०००। द्रुत प्रक्रियाको लागि रु. १०,०००।"
+      },
+      "processingTime": {
+        "en": "Regular: 10 working days. Express: 3 working days.",
+        "np": "सामान्य: १० कार्य दिन। द्रुत: ३ कार्य दिन।"
+      },
+      "steps": {
+        "en": [
+          "Fill out the renewal form online at nepalpassport.gov.np",
+          "Pay the renewal fee",
+          "Visit the Department of Passports with old passport and documents",
+          "Submit biometric data",
+          "Collect new passport on the scheduled date"
+        ],
+        "np": [
+          "nepalpassport.gov.np मा अनलाइन नवीकरण फाराम भर्नुहोस्",
+          "नवीकरण शुल्क तिर्नुहोस्",
+          "पुरानो राहदानी र कागजातहरू लिएर राहदानी विभागमा जानुहोस्",
+          "बायोमेट्रिक डाटा बुझाउनुहोस्",
+          "तोकिएको मितिमा नयाँ राहदानी संकलन गर्नुहोस्"
+        ]
+      },
+      "tips": {
+        "en": [
+          "Start the renewal process at least 6 months before expiry",
+          "If your passport is damaged, bring a police report",
+          "Check the online appointment system to avoid long queues"
+        ],
+        "np": [
+          "म्याद सकिनुभन्दा कम्तीमा ६ महिना अगावै नवीकरण प्रक्रिया सुरु गर्नुहोस्",
+          "तपाईंको राहदानी बिग्रिएको छ भने, प्रहरी रिपोर्ट ल्याउनुहोस्",
+          "लामो लाइनबाट बच्न अनलाइन अपोइन्टमेन्ट प्रणाली जाँच गर्नुहोस्"
+        ]
+      }
+    },
+    {
+      "id": "citizenship-descent",
+      "nameEn": "Citizenship by Descent",
+      "nameNp": "वंशजको आधारमा नागरिकता",
+      "category": "identity",
+      "descriptionEn": "Obtain Nepali citizenship certificate by descent (most common type for new applicants).",
+      "descriptionNp": "वंशजको आधारमा नेपाली नागरिकता प्रमाणपत्र प्राप्त गर्नुहोस् (नयाँ आवेदकहरूको लागि सबैभन्दा सामान्य प्रकार)।",
+      "requiredDocuments": {
+        "en": [
+          "Father's or mother's Nepali Citizenship Certificate (original + photocopy)",
+          "Birth certificate (original)",
+          "Relationship proof document (birth registration)",
+          "2 recent passport-size photos",
+          "Recommendation letter from local ward office",
+          "National ID of parent (if available)"
+        ],
+        "np": [
+          "बाबु वा आमाको नेपाली नागरिकता प्रमाणपत्र (सक्कल + फोटोकपी)",
+          "जन्म प्रमाणपत्र (सक्कल)",
+          "नाता प्रमाणित कागजात (जन्म दर्ता)",
+          "हालसालै खिचेको पासपोर्ट साइजको फोटो (२ प्रति)",
+          "स्थानीय वडा कार्यालयको सिफारिस पत्र",
+          "अभिभावकको राष्ट्रिय परिचयपत्र (उपलब्ध भएमा)"
+        ]
+      },
+      "eligibility": {
+        "en": "Any person whose father or mother is a citizen of Nepal at the time of birth. Must be at least 16 years old.",
+        "np": "जन्मको समयमा बाबु वा आमा नेपालको नागरिक भएको कुनै पनि व्यक्ति। कम्तीमा १६ वर्ष पुगेको हुनुपर्छ।"
+      },
+      "office": {
+        "nameEn": "District Administration Office (DAO)",
+        "nameNp": "जिल्ला प्रशासन कार्यालय",
+        "locationEn": "Your home district's District Administration Office",
+        "locationNp": "तपाईंको गृह जिल्लाको जिल्ला प्रशासन कार्यालय",
+        "phone": "Varies by district"
+      },
+      "fees": {
+        "en": "NPR 50 (citizenship certificate fee). The process is essentially free.",
+        "np": "रु. ५० (नागरिकता प्रमाणपत्र शुल्क)। प्रक्रिया लगभग निःशुल्क छ।"
+      },
+      "processingTime": {
+        "en": "Same day to 7 working days (depending on district and verification).",
+        "np": "उही दिन देखि ७ कार्य दिन (जिल्ला र प्रमाणीकरणमा निर्भर)।"
+      },
+      "steps": {
+        "en": [
+          "Get a recommendation letter from your local ward office",
+          "Collect all required documents",
+          "Visit the District Administration Office of your home district",
+          "Fill out the citizenship application form at the DAO",
+          "Submit documents and biometric data",
+          "Attend verification interview if required",
+          "Collect citizenship certificate on the scheduled date"
+        ],
+        "np": [
+          "आफ्नो स्थानीय वडा कार्यालयबाट सिफारिस पत्र लिनुहोस्",
+          "सबै आवश्यक कागजातहरू जम्मा गर्नुहोस्",
+          "आफ्नो गृह जिल्लाको जिल्ला प्रशासन कार्यालयमा जानुहोस्",
+          "जिल्ला प्रशासन कार्यालयमा नागरिकता आवेदन फाराम भर्नुहोस्",
+          "कागजात र बायोमेट्रिक डाटा बुझाउनुहोस्",
+          "आवश्यक भएमा प्रमाणीकरण अन्तर्वार्तामा उपस्थित हुनुहोस्",
+          "तोकिएको मितिमा नागरिकता प्रमाणपत्र संकलन गर्नुहोस्"
+        ]
+      },
+      "tips": {
+        "en": [
+          "Go to the DAO of your home district, not where you currently live",
+          "The ward recommendation letter is mandatory — get it first",
+          "Bring your parents along if possible for easier verification",
+          "Arrive early morning — DAO offices are busiest mid-morning"
+        ],
+        "np": [
+          "तपाईं अहिले बस्ने ठाउँको होइन, गृह जिल्लाको जिल्ला प्रशासन कार्यालयमा जानुहोस्",
+          "वडा सिफारिस पत्र अनिवार्य छ — पहिले लिनुहोस्",
+          "सजिलो प्रमाणीकरणको लागि सम्भव भए अभिभावकहरू पनि लैजानुहोस्",
+          "बिहान छिटो पुग्नुहोस् — जिल्ला प्रशासन कार्यालयहरू बिहान सबैभन्दा व्यस्त हुन्छन्"
+        ]
+      }
+    },
+    {
+      "id": "driving-license",
+      "nameEn": "Driving License",
+      "nameNp": "सवारी चालक अनुमतिपत्र",
+      "category": "transport",
+      "descriptionEn": "Apply for a new driving license for motorcycle, car, or other vehicle categories.",
+      "descriptionNp": "मोटरसाइकल, कार, वा अन्य सवारी साधन श्रेणीहरूको लागि नयाँ सवारी चालक अनुमतिपत्र आवेदन।",
+      "requiredDocuments": {
+        "en": [
+          "Nepali Citizenship Certificate (original + photocopy)",
+          "Medical fitness certificate from a recognized hospital",
+          "2 recent passport-size photographs",
+          "Completed application form (online at dotm.gov.np)",
+          "Blood group certificate"
+        ],
+        "np": [
+          "नेपाली नागरिकताको प्रमाणपत्र (सक्कल + फोटोकपी)",
+          "मान्यता प्राप्त अस्पताल/क्लिनिकबाट चिकित्सा स्वस्थता प्रमाणपत्र",
+          "हालसालै खिचेको पासपोर्ट साइजको फोटो (२ प्रति)",
+          "भरिएको आवेदन फाराम (dotm.gov.np मा अनलाइन)",
+          "रक्त समूह प्रमाणपत्र"
+        ]
+      },
+      "eligibility": {
+        "en": "Nepali citizen, minimum age 16 for motorcycle, 18 for car/jeep. Must pass written and practical exams.",
+        "np": "नेपाली नागरिक, मोटरसाइकलको लागि कम्तीमा १६ वर्ष, कार/जीपको लागि १८ वर्ष। लिखित र प्रयोगात्मक परीक्षा पास गर्नुपर्छ।"
+      },
+      "office": {
+        "nameEn": "Department of Transport Management",
+        "nameNp": "यातायात व्यवस्था विभाग",
+        "locationEn": "Ekantakuna, Lalitpur (main office) and Transport Offices in each zone",
+        "locationNp": "एकान्तकुना, ललितपुर (मुख्य कार्यालय) र प्रत्येक अञ्चलमा यातायात कार्यालयहरू",
+        "phone": "01-5529029",
+        "website": "https://dotm.gov.np"
+      },
+      "fees": {
+        "en": "Motorcycle: NPR 1,500. Car: NPR 2,500. Written test: NPR 300. Trial/Practical: NPR 500.",
+        "np": "मोटरसाइकल: रु. १,५००। कार: रु. २,५००। लिखित परीक्षा: रु. ३००। ट्रायल/प्रयोगात्मक: रु. ५००।"
+      },
+      "processingTime": {
+        "en": "2-4 weeks after passing both exams. License card printing may take additional time.",
+        "np": "दुवै परीक्षा पास गरेपछि २-४ हप्ता। लाइसेन्स कार्ड प्रिन्टिङमा थप समय लाग्न सक्छ।"
+      },
+      "steps": {
+        "en": [
+          "Apply online at dotm.gov.np and get an appointment date",
+          "Get a medical fitness certificate from an approved hospital",
+          "Visit the Transport Office on your appointment date with all documents",
+          "Take the written exam (traffic rules and road signs)",
+          "If you pass, schedule the practical/trial driving test",
+          "Take the practical driving test",
+          "If you pass both, your license will be processed and printed"
+        ],
+        "np": [
+          "dotm.gov.np मा अनलाइन आवेदन दिनुहोस् र अपोइन्टमेन्ट मिति लिनुहोस्",
+          "मान्यता प्राप्त अस्पतालबाट चिकित्सा स्वस्थता प्रमाणपत्र लिनुहोस्",
+          "तपाईंको अपोइन्टमेन्ट मितिमा सबै कागजातहरू लिएर यातायात कार्यालयमा जानुहोस्",
+          "लिखित परीक्षा दिनुहोस् (ट्राफिक नियम र सडक चिन्हहरू)",
+          "पास भएमा, प्रयोगात्मक/ट्रायल ड्राइभिङ परीक्षाको तालिका बनाउनुहोस्",
+          "प्रयोगात्मक ड्राइभिङ परीक्षा दिनुहोस्",
+          "दुवै पास भएमा, तपाईंको लाइसेन्स प्रक्रिया र प्रिन्ट हुनेछ"
+        ]
+      },
+      "tips": {
+        "en": [
+          "Book your appointment online well in advance — slots fill up fast",
+          "Study the official traffic manual for the written test",
+          "Practice driving at the trial ground before the exam",
+          "The online system often has long wait times — be patient or try early morning"
+        ],
+        "np": [
+          "अग्रिम अनलाइन अपोइन्टमेन्ट बुक गर्नुहोस् — स्लटहरू छिटो भरिन्छन्",
+          "लिखित परीक्षाको लागि आधिकारिक ट्राफिक म्यानुअल अध्ययन गर्नुहोस्",
+          "परीक्षा अगावै ट्रायल ग्राउण्डमा ड्राइभिङ अभ्यास गर्नुहोस्",
+          "अनलाइन प्रणालीमा लामो प्रतिक्षा समय हुन्छ — धैर्य गर्नुहोस् वा बिहान छिटो प्रयास गर्नुहोस्"
+        ]
+      }
+    },
+    {
+      "id": "land-registration",
+      "nameEn": "Land Registration (Lalpurja)",
+      "nameNp": "जग्गा दर्ता (लालपुर्जा)",
+      "category": "property",
+      "descriptionEn": "Register land ownership or transfer land ownership in Nepal.",
+      "descriptionNp": "नेपालमा जग्गा स्वामित्व दर्ता वा जग्गा स्वामित्व हस्तान्तरण।",
+      "requiredDocuments": {
+        "en": [
+          "Land ownership certificate (Lalpurja) of the seller (original)",
+          "Citizenship certificates of both buyer and seller (original + photocopy)",
+          "Deed/agreement of sale (Rajinama)",
+          "Land revenue payment receipt (Malpot)",
+          "Four boundary (Char Killa) document",
+          "Recent passport-size photos of both parties",
+          "Tax clearance certificate"
+        ],
+        "np": [
+          "बिक्रेताको जग्गा स्वामित्व प्रमाणपत्र (लालपुर्जा) (सक्कल)",
+          "खरिदकर्ता र बिक्रेता दुवैको नागरिकता प्रमाणपत्र (सक्कल + फोटोकपी)",
+          "बिक्री सम्झौता/दस्तावेज (रजिनामा)",
+          "जग्गा राजस्व भुक्तानी रसिद (मालपोत)",
+          "चार किल्ला कागजात",
+          "दुवै पक्षको हालसालै खिचेको पासपोर्ट साइजको फोटो",
+          "कर चुक्ता प्रमाणपत्र"
+        ]
+      },
+      "eligibility": {
+        "en": "Any Nepali citizen who is buying, selling, or transferring land. Both parties must be present.",
+        "np": "जग्गा किन्ने, बेच्ने, वा हस्तान्तरण गर्ने कुनै पनि नेपाली नागरिक। दुवै पक्ष उपस्थित हुनुपर्छ।"
+      },
+      "office": {
+        "nameEn": "Land Revenue Office (Malpot Karyalaya)",
+        "nameNp": "मालपोत कार्यालय",
+        "locationEn": "District Land Revenue Office in the district where land is located",
+        "locationNp": "जग्गा रहेको जिल्लाको जिल्ला मालपोत कार्यालय",
+        "phone": "Varies by district"
+      },
+      "fees": {
+        "en": "Registration fee varies: typically 4-8% of the land value. Capital gains tax may also apply. Exact rate depends on location and land use.",
+        "np": "दर्ता शुल्क फरक हुन्छ: सामान्यतया जग्गा मूल्यको ४-८%। पूँजीगत लाभ कर पनि लागू हुन सक्छ। सही दर स्थान र जमिन प्रयोगमा निर्भर।"
+      },
+      "processingTime": {
+        "en": "1-3 working days if all documents are in order. Complex cases may take longer.",
+        "np": "सबै कागजातहरू ठीक भएमा १-३ कार्य दिन। जटिल केसहरूमा बढी समय लाग्न सक्छ।"
+      },
+      "steps": {
+        "en": [
+          "Prepare all required documents including Lalpurja and citizenship",
+          "Both buyer and seller visit the Land Revenue Office together",
+          "Submit the sale agreement (Rajinama) and documents",
+          "Pay the registration fee and applicable taxes",
+          "Get the land ownership transferred in the Land Revenue Office records",
+          "Receive the updated Lalpurja in the buyer's name"
+        ],
+        "np": [
+          "लालपुर्जा र नागरिकता सहित सबै आवश्यक कागजातहरू तयार गर्नुहोस्",
+          "खरिदकर्ता र बिक्रेता दुवै सँगै मालपोत कार्यालयमा जानुहोस्",
+          "बिक्री सम्झौता (रजिनामा) र कागजातहरू बुझाउनुहोस्",
+          "दर्ता शुल्क र लागू करहरू तिर्नुहोस्",
+          "मालपोत कार्यालयको अभिलेखमा जग्गा स्वामित्व हस्तान्तरण गराउनुहोस्",
+          "खरिदकर्ताको नामको अद्यावधिक लालपुर्जा प्राप्त गर्नुहोस्"
+        ]
+      },
+      "tips": {
+        "en": [
+          "Verify the Lalpurja is genuine before any transaction",
+          "Check for any disputes or liens on the property",
+          "A lawyer is recommended for high-value transactions",
+          "Keep copies of all submitted documents for your records"
+        ],
+        "np": [
+          "कुनै पनि कारोबार अगावै लालपुर्जा वास्तविक छ भनी प्रमाणित गर्नुहोस्",
+          "सम्पत्तिमा कुनै विवाद वा दाबी छ कि छैन जाँच गर्नुहोस्",
+          "उच्च मूल्यको कारोबारहरूको लागि वकिल सिफारिस गरिन्छ",
+          "तपाईंको अभिलेखको लागि सबै बुझाइएका कागजातहरूको प्रतिलिपि राख्नुहोस्"
+        ]
+      }
+    },
+    {
+      "id": "pan-registration",
+      "nameEn": "PAN (Permanent Account Number) Registration",
+      "nameNp": "स्थायी लेखा नम्बर (PAN) दर्ता",
+      "category": "tax",
+      "descriptionEn": "Register for a PAN card, required for tax purposes and business registration.",
+      "descriptionNp": "कर प्रयोजन र व्यवसाय दर्ताको लागि आवश्यक PAN कार्ड दर्ता।",
+      "requiredDocuments": {
+        "en": [
+          "Nepali Citizenship Certificate (original + photocopy)",
+          "Recent passport-size photograph",
+          "Completed PAN registration form",
+          "Proof of business location (for businesses)",
+          "Company registration certificate (for companies)"
+        ],
+        "np": [
+          "नेपाली नागरिकताको प्रमाणपत्र (सक्कल + फोटोकपी)",
+          "हालसालै खिचेको पासपोर्ट साइजको फोटो",
+          "भरिएको PAN दर्ता फाराम",
+          "व्यवसायको स्थान प्रमाण (व्यवसायहरूको लागि)",
+          "कम्पनी दर्ता प्रमाणपत्र (कम्पनीहरूको लागि)"
+        ]
+      },
+      "eligibility": {
+        "en": "Any Nepali citizen or registered business/company needing a tax account.",
+        "np": "कर खाता आवश्यक पर्ने कुनै पनि नेपाली नागरिक वा दर्ता भएको व्यवसाय/कम्पनी।"
+      },
+      "office": {
+        "nameEn": "Inland Revenue Department (IRD)",
+        "nameNp": "आन्तरिक राजस्व विभाग",
+        "locationEn": "Lazimpat, Kathmandu (main office) and IRD offices in each district",
+        "locationNp": "लाजिम्पाट, काठमाडौं (मुख्य कार्यालय) र प्रत्येक जिल्लामा आन्तरिक राजस्व कार्यालयहरू",
+        "phone": "01-4415802",
+        "website": "https://ird.gov.np"
+      },
+      "fees": {
+        "en": "Free of charge for individuals. Minimal fee for businesses.",
+        "np": "व्यक्तिहरूको लागि निःशुल्क। व्यवसायहरूको लागि न्यूनतम शुल्क।"
+      },
+      "processingTime": {
+        "en": "Same day for individuals. 1-3 days for businesses.",
+        "np": "व्यक्तिहरूको लागि उही दिन। व्यवसायहरूको लागि १-३ दिन।"
+      },
+      "steps": {
+        "en": [
+          "Visit the IRD office or apply online at ird.gov.np",
+          "Fill out the PAN registration form",
+          "Submit required documents",
+          "Receive your PAN certificate/card"
+        ],
+        "np": [
+          "आन्तरिक राजस्व कार्यालयमा जानुहोस् वा ird.gov.np मा अनलाइन आवेदन दिनुहोस्",
+          "PAN दर्ता फाराम भर्नुहोस्",
+          "आवश्यक कागजातहरू बुझाउनुहोस्",
+          "तपाईंको PAN प्रमाणपत्र/कार्ड प्राप्त गर्नुहोस्"
+        ]
+      },
+      "tips": {
+        "en": [
+          "PAN is mandatory for any business or tax-related activity",
+          "You can also get PAN online through the IRD website",
+          "Keep your PAN number safe — you'll need it for many transactions"
+        ],
+        "np": [
+          "कुनै पनि व्यवसाय वा कर-सम्बन्धित गतिविधिको लागि PAN अनिवार्य छ",
+          "तपाईंले आन्तरिक राजस्व विभागको वेबसाइट मार्फत अनलाइन पनि PAN प्राप्त गर्न सक्नुहुन्छ",
+          "आफ्नो PAN नम्बर सुरक्षित राख्नुहोस् — धेरै कारोबारहरूको लागि आवश्यक हुन्छ"
+        ]
+      }
+    },
+    {
+      "id": "company-registration",
+      "nameEn": "Company/Business Registration",
+      "nameNp": "कम्पनी/व्यवसाय दर्ता",
+      "category": "business",
+      "descriptionEn": "Register a private limited company or business in Nepal.",
+      "descriptionNp": "नेपालमा प्राइभेट लिमिटेड कम्पनी वा व्यवसाय दर्ता गर्नुहोस्।",
+      "requiredDocuments": {
+        "en": [
+          "Citizenship certificates of all directors/partners (original + photocopy)",
+          "Memorandum of Association (MOA)",
+          "Articles of Association (AOA)",
+          "Company name approval letter",
+          "Proof of registered office address",
+          "Passport-size photos of all directors",
+          "PAN registration (can be done simultaneously)"
+        ],
+        "np": [
+          "सबै निर्देशक/साझेदारहरूको नागरिकता प्रमाणपत्र (सक्कल + फोटोकपी)",
+          "संस्थापन ज्ञापनपत्र (MOA)",
+          "नियमावली (AOA)",
+          "कम्पनी नाम स्वीकृति पत्र",
+          "दर्ता कार्यालय ठेगानाको प्रमाण",
+          "सबै निर्देशकहरूको पासपोर्ट साइजको फोटो",
+          "PAN दर्ता (एकसाथ गर्न सकिन्छ)"
+        ]
+      },
+      "eligibility": {
+        "en": "Any Nepali citizen(s) aged 16+ can register a company. Minimum 1 shareholder for Pvt. Ltd.",
+        "np": "१६+ वर्षका कुनै पनि नेपाली नागरिक(हरू)ले कम्पनी दर्ता गर्न सक्छन्। प्रा.लि. को लागि कम्तीमा १ शेयरधारक।"
+      },
+      "office": {
+        "nameEn": "Office of Company Registrar (OCR)",
+        "nameNp": "कम्पनी रजिस्ट्रारको कार्यालय",
+        "locationEn": "Tripureshwor, Kathmandu",
+        "locationNp": "त्रिपुरेश्वर, काठमाडौं",
+        "phone": "01-4259891",
+        "website": "https://ocr.gov.np"
+      },
+      "fees": {
+        "en": "Registration fee based on authorized capital. Minimum NPR 1,000. Additional fees for name reservation.",
+        "np": "अधिकृत पूँजीको आधारमा दर्ता शुल्क। न्यूनतम रु. १,०००। नाम आरक्षणको लागि अतिरिक्त शुल्क।"
+      },
+      "processingTime": {
+        "en": "3-7 working days for complete registration. Name approval takes 1-2 days.",
+        "np": "पूर्ण दर्ताको लागि ३-७ कार्य दिन। नाम स्वीकृतिमा १-२ दिन।"
+      },
+      "steps": {
+        "en": [
+          "Check and reserve a company name at OCR",
+          "Prepare MOA and AOA documents",
+          "Fill out the company registration form",
+          "Submit all documents to the Office of Company Registrar",
+          "Pay the registration fee",
+          "Receive the Company Registration Certificate",
+          "Register for PAN at IRD"
+        ],
+        "np": [
+          "कम्पनी रजिस्ट्रारको कार्यालयमा कम्पनीको नाम जाँच र आरक्षण गर्नुहोस्",
+          "MOA र AOA कागजातहरू तयार गर्नुहोस्",
+          "कम्पनी दर्ता फाराम भर्नुहोस्",
+          "कम्पनी रजिस्ट्रारको कार्यालयमा सबै कागजातहरू बुझाउनुहोस्",
+          "दर्ता शुल्क तिर्नुहोस्",
+          "कम्पनी दर्ता प्रमाणपत्र प्राप्त गर्नुहोस्",
+          "आन्तरिक राजस्व विभागमा PAN दर्ता गर्नुहोस्"
+        ]
+      },
+      "tips": {
+        "en": [
+          "Check company name availability before going to the office",
+          "A lawyer or CA can help prepare MOA/AOA documents",
+          "Online registration is available at ocr.gov.np",
+          "Plan to also register for PAN, VAT, and social security"
+        ],
+        "np": [
+          "कार्यालयमा जानु अगावै कम्पनीको नाम उपलब्धता जाँच गर्नुहोस्",
+          "वकिल वा CA ले MOA/AOA कागजातहरू तयार गर्न मद्दत गर्न सक्छन्",
+          "ocr.gov.np मा अनलाइन दर्ता उपलब्ध छ",
+          "PAN, VAT, र सामाजिक सुरक्षाको लागि पनि दर्ता गर्ने योजना बनाउनुहोस्"
+        ]
+      }
+    },
+    {
+      "id": "marriage-registration",
+      "nameEn": "Marriage Registration",
+      "nameNp": "विवाह दर्ता",
+      "category": "vital-registration",
+      "descriptionEn": "Register a marriage with the local municipality or ward office.",
+      "descriptionNp": "स्थानीय नगरपालिका वा वडा कार्यालयमा विवाह दर्ता गर्नुहोस्।",
+      "requiredDocuments": {
+        "en": [
+          "Citizenship certificates of both bride and groom (original + photocopy)",
+          "Recent passport-size photographs of both parties (2 each)",
+          "Application form signed by both parties",
+          "Witnesses: 2 persons with their citizenship certificates",
+          "Birth certificates of both parties"
+        ],
+        "np": [
+          "दुलही र दुलहा दुवैको नागरिकता प्रमाणपत्र (सक्कल + फोटोकपी)",
+          "दुवै पक्षको हालसालै खिचेको पासपोर्ट साइजको फोटो (प्रत्येक २ प्रति)",
+          "दुवै पक्षले हस्ताक्षर गरेको आवेदन फाराम",
+          "साक्षीहरू: २ व्यक्ति तिनीहरूको नागरिकता प्रमाणपत्र सहित",
+          "दुवै पक्षको जन्म प्रमाणपत्र"
+        ]
+      },
+      "eligibility": {
+        "en": "Both parties must be at least 20 years old. Both must consent to the marriage. Must be Nepali citizens.",
+        "np": "दुवै पक्ष कम्तीमा २० वर्ष पुगेको हुनुपर्छ। दुवैले विवाहमा सहमति दिनुपर्छ। नेपाली नागरिक हुनुपर्छ।"
+      },
+      "office": {
+        "nameEn": "Local Municipality / Ward Office",
+        "nameNp": "स्थानीय नगरपालिका / वडा कार्यालय",
+        "locationEn": "Ward office of the bride's or groom's permanent address",
+        "locationNp": "दुलही वा दुलहाको स्थायी ठेगानाको वडा कार्यालय",
+        "phone": "Varies by municipality"
+      },
+      "fees": {
+        "en": "NPR 100-500 (varies by municipality).",
+        "np": "रु. १००-५०० (नगरपालिका अनुसार फरक हुन्छ)।"
+      },
+      "processingTime": {
+        "en": "Same day to 3 working days.",
+        "np": "उही दिन देखि ३ कार्य दिन।"
+      },
+      "steps": {
+        "en": [
+          "Both parties visit the ward office together",
+          "Fill out the marriage registration application form",
+          "Submit required documents and photographs",
+          "Two witnesses must be present with their citizenship certificates",
+          "Ward officer verifies documents and registers the marriage",
+          "Receive the marriage registration certificate"
+        ],
+        "np": [
+          "दुवै पक्ष सँगै वडा कार्यालयमा जानुहोस्",
+          "विवाह दर्ता आवेदन फाराम भर्नुहोस्",
+          "आवश्यक कागजातहरू र फोटोहरू बुझाउनुहोस्",
+          "दुई जना साक्षीहरू तिनीहरूको नागरिकता प्रमाणपत्र सहित उपस्थित हुनुपर्छ",
+          "वडा अधिकारीले कागजात प्रमाणित गरी विवाह दर्ता गर्छन्",
+          "विवाह दर्ता प्रमाणपत्र प्राप्त गर्नुहोस्"
+        ]
+      },
+      "tips": {
+        "en": [
+          "Register your marriage within 35 days of the ceremony for free",
+          "After 35 days, a late fee may apply",
+          "The marriage certificate is important for passport name change and other legal matters"
+        ],
+        "np": [
+          "निःशुल्कको लागि समारोहको ३५ दिन भित्र विवाह दर्ता गर्नुहोस्",
+          "३५ दिन पछि, ढिलो शुल्क लाग्न सक्छ",
+          "विवाह प्रमाणपत्र राहदानी नाम परिवर्तन र अन्य कानूनी कामहरूको लागि महत्त्वपूर्ण छ"
+        ]
+      }
+    },
+    {
+      "id": "birth-certificate",
+      "nameEn": "Birth Certificate / Registration",
+      "nameNp": "जन्म प्रमाणपत्र / दर्ता",
+      "category": "vital-registration",
+      "descriptionEn": "Register a birth and obtain a birth certificate from the local municipality.",
+      "descriptionNp": "स्थानीय नगरपालिकाबाट जन्म दर्ता र जन्म प्रमाणपत्र प्राप्त गर्नुहोस्।",
+      "requiredDocuments": {
+        "en": [
+          "Hospital birth record / delivery certificate",
+          "Citizenship certificates of both parents (original + photocopy)",
+          "Marriage certificate of parents",
+          "Application form filled by parent/guardian",
+          "Recommendation from ward office (if registering late)"
+        ],
+        "np": [
+          "अस्पताल जन्म रेकर्ड / डेलिभरी प्रमाणपत्र",
+          "दुवै अभिभावकहरूको नागरिकता प्रमाणपत्र (सक्कल + फोटोकपी)",
+          "अभिभावकहरूको विवाह प्रमाणपत्र",
+          "अभिभावक/संरक्षकले भरेको आवेदन फाराम",
+          "वडा कार्यालयको सिफारिस (ढिलो दर्ता गर्दा)"
+        ]
+      },
+      "eligibility": {
+        "en": "Any newborn child. Must be registered within 35 days of birth for free registration.",
+        "np": "कुनै पनि नवजात शिशु। निःशुल्क दर्ताको लागि जन्मको ३५ दिन भित्र दर्ता गर्नुपर्छ।"
+      },
+      "office": {
+        "nameEn": "Local Municipality / Ward Office",
+        "nameNp": "स्थानीय नगरपालिका / वडा कार्यालय",
+        "locationEn": "Ward office of the birth location or parents' permanent address",
+        "locationNp": "जन्म स्थान वा अभिभावकहरूको स्थायी ठेगानाको वडा कार्यालय",
+        "phone": "Varies by municipality"
+      },
+      "fees": {
+        "en": "Free if registered within 35 days. Late registration: NPR 50-100.",
+        "np": "३५ दिन भित्र दर्ता गरेमा निःशुल्क। ढिलो दर्ता: रु. ५०-१००।"
+      },
+      "processingTime": {
+        "en": "Same day (immediate).",
+        "np": "उही दिन (तुरुन्तै)।"
+      },
+      "steps": {
+        "en": [
+          "Visit the ward office with all required documents",
+          "Fill out the birth registration form",
+          "Submit the hospital birth record and parent documents",
+          "Ward officer registers the birth",
+          "Receive the birth certificate immediately"
+        ],
+        "np": [
+          "सबै आवश्यक कागजातहरू लिएर वडा कार्यालयमा जानुहोस्",
+          "जन्म दर्ता फाराम भर्नुहोस्",
+          "अस्पताल जन्म रेकर्ड र अभिभावक कागजातहरू बुझाउनुहोस्",
+          "वडा अधिकारीले जन्म दर्ता गर्छन्",
+          "तुरुन्तै जन्म प्रमाणपत्र प्राप्त गर्नुहोस्"
+        ]
+      },
+      "tips": {
+        "en": [
+          "Register within 35 days to avoid fees",
+          "Birth certificate is essential for citizenship application later",
+          "Keep multiple copies of the birth certificate"
+        ],
+        "np": [
+          "शुल्कबाट बच्न ३५ दिन भित्र दर्ता गर्नुहोस्",
+          "जन्म प्रमाणपत्र पछि नागरिकता आवेदनको लागि अत्यावश्यक छ",
+          "जन्म प्रमाणपत्रको धेरै प्रतिलिपि राख्नुहोस्"
+        ]
+      }
+    },
+    {
+      "id": "voter-id",
+      "nameEn": "Voter ID Card",
+      "nameNp": "मतदाता परिचयपत्र",
+      "category": "identity",
+      "descriptionEn": "Register as a voter and obtain a voter ID card from the Election Commission.",
+      "descriptionNp": "निर्वाचन आयोगबाट मतदाताको रूपमा दर्ता र मतदाता परिचयपत्र प्राप्त गर्नुहोस्।",
+      "requiredDocuments": {
+        "en": [
+          "Nepali Citizenship Certificate (original + photocopy)",
+          "Recent passport-size photograph",
+          "Proof of current address (utility bill or ward recommendation)"
+        ],
+        "np": [
+          "नेपाली नागरिकताको प्रमाणपत्र (सक्कल + फोटोकपी)",
+          "हालसालै खिचेको पासपोर्ट साइजको फोटो",
+          "हालको ठेगानाको प्रमाण (उपयोगिता बिल वा वडा सिफारिस)"
+        ]
+      },
+      "eligibility": {
+        "en": "Any Nepali citizen aged 18 or above.",
+        "np": "१८ वर्ष वा माथिका कुनै पनि नेपाली नागरिक।"
+      },
+      "office": {
+        "nameEn": "Election Commission of Nepal",
+        "nameNp": "नेपाल निर्वाचन आयोग",
+        "locationEn": "Kantipath, Kathmandu (main office) and district election offices",
+        "locationNp": "कान्तिपथ, काठमाडौं (मुख्य कार्यालय) र जिल्ला निर्वाचन कार्यालयहरू",
+        "phone": "01-4228803",
+        "website": "https://election.gov.np"
+      },
+      "fees": {
+        "en": "Free of charge.",
+        "np": "निःशुल्क।"
+      },
+      "processingTime": {
+        "en": "Voter registration is ongoing. ID card distribution happens during election periods.",
+        "np": "मतदाता दर्ता चलिरहेको छ। परिचयपत्र वितरण निर्वाचन अवधिमा हुन्छ।"
+      },
+      "steps": {
+        "en": [
+          "Visit the nearest Election Commission district office",
+          "Fill out the voter registration form",
+          "Submit your citizenship certificate and photo",
+          "Provide biometric data (fingerprints and photo)",
+          "Your voter ID will be distributed before the next election"
+        ],
+        "np": [
+          "नजिकैको निर्वाचन आयोग जिल्ला कार्यालयमा जानुहोस्",
+          "मतदाता दर्ता फाराम भर्नुहोस्",
+          "आफ्नो नागरिकता प्रमाणपत्र र फोटो बुझाउनुहोस्",
+          "बायोमेट्रिक डाटा (औंला छाप र फोटो) प्रदान गर्नुहोस्",
+          "तपाईंको मतदाता परिचयपत्र अर्को निर्वाचन अगावै वितरण गरिनेछ"
+        ]
+      },
+      "tips": {
+        "en": [
+          "Voter registration drives happen periodically — check the Election Commission website",
+          "You can register at your current address or permanent address",
+          "The voter ID is a useful additional identity document"
+        ],
+        "np": [
+          "मतदाता दर्ता अभियान समय-समयमा हुन्छ — निर्वाचन आयोगको वेबसाइट जाँच गर्नुहोस्",
+          "तपाईं आफ्नो हालको ठेगाना वा स्थायी ठेगानामा दर्ता गर्न सक्नुहुन्छ",
+          "मतदाता परिचयपत्र एक उपयोगी अतिरिक्त पहिचान कागजात हो"
+        ]
+      }
+    },
+    {
+      "id": "national-id",
+      "nameEn": "National Identity Card",
+      "nameNp": "राष्ट्रिय परिचयपत्र",
+      "category": "identity",
+      "descriptionEn": "Apply for the new National Identity Card, which will serve as a unified identity for all government services.",
+      "descriptionNp": "नयाँ राष्ट्रिय परिचयपत्रको लागि आवेदन दिनुहोस्, जसले सबै सरकारी सेवाहरूको लागि एकीकृत पहिचानको रूपमा काम गर्नेछ।",
+      "requiredDocuments": {
+        "en": [
+          "Nepali Citizenship Certificate (original)",
+          "Birth certificate",
+          "Recent passport-size photographs",
+          "Old National ID (if upgrading)"
+        ],
+        "np": [
+          "नेपाली नागरिकताको प्रमाणपत्र (सक्कल)",
+          "जन्म प्रमाणपत्र",
+          "हालसालै खिचेको पासपोर्ट साइजको फोटो",
+          "पुरानो राष्ट्रिय परिचयपत्र (अपग्रेड गर्दा)"
+        ]
+      },
+      "eligibility": {
+        "en": "Any Nepali citizen with a valid citizenship certificate.",
+        "np": "वैध नागरिकता प्रमाणपत्र भएका कुनै पनि नेपाली नागरिक।"
+      },
+      "office": {
+        "nameEn": "National ID Management Center",
+        "nameNp": "राष्ट्रिय परिचयपत्र व्यवस्थापन केन्द्र",
+        "locationEn": "Singha Durbar, Kathmandu and district offices",
+        "locationNp": "सिंह दरबार, काठमाडौं र जिल्ला कार्यालयहरू",
+        "website": "https://donidcr.gov.np"
+      },
+      "fees": {
+        "en": "Free for first-time registration.",
+        "np": "पहिलो पटक दर्ताको लागि निःशुल्क।"
+      },
+      "processingTime": {
+        "en": "Varies by district. Currently being rolled out nationally.",
+        "np": "जिल्ला अनुसार फरक हुन्छ। हाल राष्ट्रिय स्तरमा विस्तार भइरहेको छ।"
+      },
+      "steps": {
+        "en": [
+          "Check if National ID registration is available in your district",
+          "Visit the designated registration center with required documents",
+          "Fill out the registration form",
+          "Provide biometric data (fingerprints, iris scan, photo)",
+          "Receive your National ID card"
+        ],
+        "np": [
+          "तपाईंको जिल्लामा राष्ट्रिय परिचयपत्र दर्ता उपलब्ध छ कि छैन जाँच गर्नुहोस्",
+          "आवश्यक कागजातहरू लिएर तोकिएको दर्ता केन्द्रमा जानुहोस्",
+          "दर्ता फाराम भर्नुहोस्",
+          "बायोमेट्रिक डाटा (औंला छाप, आँखाको स्क्यान, फोटो) प्रदान गर्नुहोस्",
+          "तपाईंको राष्ट्रिय परिचयपत्र प्राप्त गर्नुहोस्"
+        ]
+      },
+      "tips": {
+        "en": [
+          "National ID is being rolled out gradually — check availability in your district",
+          "This will eventually replace the citizenship certificate for most purposes",
+          "The National ID uses biometric data for enhanced security"
+        ],
+        "np": [
+          "राष्ट्रिय परिचयपत्र बिस्तारै विस्तार भइरहेको छ — आफ्नो जिल्लामा उपलब्धता जाँच गर्नुहोस्",
+          "यसले अन्ततः अधिकांश प्रयोजनका लागि नागरिकता प्रमाणपत्रलाई प्रतिस्थापन गर्नेछ",
+          "राष्ट्रिय परिचयपत्रले बढी सुरक्षाको लागि बायोमेट्रिक डाटा प्रयोग गर्छ"
+        ]
+      }
+    }
+  ]
+}
